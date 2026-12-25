@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL certificates drop to 100 days in March 2027, then 47 | cloudrot</title>
+<meta name="description" content="When SSL certificates get shorter, who is affected, and what to do before March 15, 2027.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://cloudrot.io/ssl-certificate-47-days">
+<meta property="og:title" content="SSL certificates drop to 100 days in March 2027, then 47">
+<meta property="og:description" content="Who is affected, and what to do before March 15, 2027.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://cloudrot.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="wrap top"><a class="logo" href="/" aria-label="cloudrot home">cloud<i>r</i><i>o</i><i>t</i></a><a href="/">Check my site</a></header>
+<main class="wrap prose">
+  <h1>SSL certificates drop to 100 days in March 2027</h1>
+  <p>If you renew certificates by hand, a job you once did yearly becomes one you do at least four times a year, and by 2029 about eight. Browsers warn visitors away the moment one is missed.</p>
+  <h2>The dates</h2>
+  <table>
+    <tr><th>Issued from</th><th>Longest lifetime</th><th>Domain check can be reused for</th></tr>
+    <tr><td>March 15, 2026</td><td>200 days</td><td>200 days</td></tr>
+    <tr><td>March 15, 2027</td><td>100 days</td><td>100 days</td></tr>
+    <tr><td>March 15, 2029</td><td>47 days</td><td>10 days</td></tr>
+  </table>
+  <p>The CA/Browser Forum, where certificate issuers and browser makers set the rules, approved the schedule in April 2025. <a href="https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days">DigiCert explains the details</a>. Certificates you already have stay valid until their own expiry date.</p>
+  <h2>Who needs to act</h2>
+  <p>Probably not you, if your host or a tool such as Certbot renews certificates automatically. Your risk is a renewal that fails without anyone noticing. You do need a plan if you buy certificates and install them yourself, or if you have them on mail servers, load balancers or old subdomains.</p>
+  <h2>What to do before March 15, 2027</h2>
+  <p>List every hostname that has a certificate, including the forgotten ones. Move each to automatic renewal where you can. Then check the expiry dates from the outside, because a renewed certificate that was never installed still expires for your visitors.</p>
+  <a class="cta" href="/?ref=guide-ssl">Check a certificate for free</a>
+</main>
+<footer class="wrap"><a href="/">cloudrot.io</a><span><a href="mailto:info@cloudrot.io">Contact</a> <a href="/privacy">Privacy</a></span></footer>
+</body>
+</html>

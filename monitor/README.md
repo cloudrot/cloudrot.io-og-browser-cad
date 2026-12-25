@@ -14,8 +14,11 @@ Cloudflare → Storage & Databases → D1 → `cloudrot-monitor` → Console:
 
 ```sql
 select * from waitlist order by created_at desc;
-select * from daily order by day desc;
+select source, count(*) as tilmeldinger from waitlist group by source;
+select * from scans order by day desc;
 ```
+
+Kanalen kommer fra linket: `cloudrot.io/?ref=reddit` tælles som `reddit`. Annoncer kan bruge `utm_source`.
 
 ## Udgiv ændringer
 

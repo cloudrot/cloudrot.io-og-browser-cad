@@ -65,6 +65,13 @@ summary { cursor: pointer; color: var(--soft); }
 .prose h2 { margin: 32px 0 6px; font-size: 20px; }
 .prose p:not(.status) { margin: 0; color: var(--soft); max-width: 40em; }
 .prose form { margin-top: 12px; }
+table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--soft); font-weight: 400; }
+.cta { display: inline-block; margin-top: 20px; padding: 14px 22px; border-radius: 8px; background: var(--green); color: #04130a; font-weight: 650; text-decoration: none; }
+.cta:hover { background: #5cff9c; color: #04130a; }
+footer span a { margin-left: 16px; }
+footer { gap: 16px; flex-wrap: wrap; }
 footer { display: flex; justify-content: space-between; padding-block: 26px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 
 @media (max-width: 600px) {

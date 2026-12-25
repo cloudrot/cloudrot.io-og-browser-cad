@@ -133,16 +133,23 @@ await test("rejects other origins, forms, bad and oversized bodies", async () =>
   assert.equal((await call("/api/waitlist", JSON.stringify({ email: "a".repeat(5000) }))).status, 400);
 });
 await test("waitlist: join once, ignore bots, reject nonsense, leave", async () => {
-  const rows = async () => (await db.prepare("select email, site from waitlist").all()).results;
-  assert.equal((await call("/api/waitlist", { email: " A@B.com ", site: "good.com/x" })).status, 200);
+  const rows = async () => (await db.prepare("select email, site, source from waitlist").all()).results;
+  assert.equal((await call("/api/waitlist", { email: " A@B.com ", site: "good.com/x", source: "HN" })).status, 200);
   assert.equal((await call("/api/waitlist", { email: "a@b.com" })).status, 200);
   assert.equal((await call("/api/waitlist", { email: "bot@b.com", company: "x" })).status, 200);
   assert.equal((await call("/api/waitlist", { email: "nope" })).status, 400);
-  assert.deepEqual(await rows(), [{ email: "a@b.com", site: "good.com" }]);
+  assert.deepEqual(await rows(), [{ email: "a@b.com", site: "good.com", source: "hn" }]);
   assert.equal((await call("/api/waitlist/remove", { email: "a@b.com" })).status, 200);
   assert.deepEqual(await rows(), []);
 });
-await test("counts scans", async () => assert.ok((await db.prepare("select scans from daily").first("scans")) >= 7));
+await test("counts scans by source", async () => {
+  await (await call("/api/scan", { url: "pdf.com", source: "reddit" })).text();
+  await (await call("/api/scan", { url: "pdf.com", source: "<b>'; drop" })).text();
+  const rows = Object.fromEntries((await db.prepare("select source, sum(count) n from scans group by source").all()).results.map((r) => [r.source, r.n]));
+  assert.equal(rows.reddit, 1);
+  assert.ok(rows.direct >= 8);
+  assert.equal(Object.keys(rows).length, 2);
+});
 await test("limits one visitor", async () => {
   const codes = [];
   for (let i = 0; i < 8; i++) codes.push((await call("/api/waitlist", { email: "nope" }, { "cf-connecting-ip": "9.9.9.9" })).status);

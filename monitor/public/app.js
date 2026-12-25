@@ -27,8 +27,10 @@ function emailForm(formId, statusId, path, extra, done) {
   });
 }
 
+const params = new URLSearchParams(location.search);
+const source = params.get("ref") ?? params.get("utm_source") ?? "direct";
 let lastSite = "";
-emailForm("join", "joined", "/api/waitlist", () => ({ site: lastSite }), "You’re on the list.");
+emailForm("join", "joined", "/api/waitlist", () => ({ site: lastSite, source }), "You’re on the list.");
 emailForm("leave", "left", "/api/waitlist/remove", () => ({}), "Done. That address isn’t on our list.");
 
 $("scan")?.addEventListener("submit", async (event) => {
@@ -40,7 +42,7 @@ $("scan")?.addEventListener("submit", async (event) => {
   say("status", "Loading the page…");
   const state = reset();
   try {
-    const response = await post("/api/scan", { url: site });
+    const response = await post("/api/scan", { url: site, source });
     if (!response.ok) throw new Error((await response.json()).error);
     lastSite = site;
     await readLines(response.body, (item) => handle(item, state));

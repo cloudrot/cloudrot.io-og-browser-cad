@@ -50,12 +50,18 @@ function cleanEmail(value) {
   return email.length <= 254 && /^[^\s@<>"']+@[^\s@<>"']+\.[a-z0-9-]{2,}$/.test(email) ? email : null;
 }
 
+// Which link or ad brought the visitor here (?ref=… or ?utm_source=…).
+function cleanSource(value) {
+  const source = String(value ?? "").toLowerCase();
+  return /^[a-z0-9-]{1,24}$/.test(source) ? source : "direct";
+}
+
 async function joinWaitlist(body, env) {
   if (body.company) return json({ ok: true }); // hidden field: only bots fill it in
   const email = cleanEmail(body.email);
   if (!email) return json({ error: "Enter a valid email address." }, 400);
   const site = parseTarget(body.site)?.hostname ?? null;
-  await env.DB.prepare("insert into waitlist (email, site) values (?, ?) on conflict (email) do nothing").bind(email, site).run();
+  await env.DB.prepare("insert into waitlist (email, site, source) values (?, ?, ?) on conflict (email) do nothing").bind(email, site, cleanSource(body.source)).run();
   return json({ ok: true });
 }
 
@@ -107,7 +113,8 @@ async function startScan(body, env, ctx, ownHost) {
     })
     .then(() => writer.close())
     .catch(() => {}); // the visitor closed the page
-  const count = env.DB.prepare("insert into daily (day, scans) values (date('now'), 1) on conflict (day) do update set scans = scans + 1")
+  const count = env.DB.prepare("insert into scans (day, source, count) values (date('now'), ?, 1) on conflict (day, source) do update set count = count + 1")
+    .bind(cleanSource(body.source))
     .run()
     .catch((error) => console.error(JSON.stringify({ path: "count", error: String(error?.message ?? error) })));
   ctx.waitUntil(Promise.all([work, count]));
@@ -256,10 +263,9 @@ async function certificate(url) {
     const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), 6000); });
     const expires = await Promise.race([timeout, readCertificate(socket, url.hostname)]);
     return { expires: expires.toISOString() };
-  } catch (error) {
-    // Workers may not open sockets to Cloudflare's own addresses.
-    const cloudflare = /cannot connect to the specified address/i.test(error?.message);
-    return { expires: null, note: cloudflare ? "Behind Cloudflare, which normally renews it." : "This server doesn't let us read it." };
+  } catch {
+    // Includes every site behind Cloudflare: Workers may not open sockets to those addresses.
+    return { expires: null, note: "This server doesn't let us read it." };
   } finally {
     clearTimeout(timer);
     socket?.close().catch(() => {});
