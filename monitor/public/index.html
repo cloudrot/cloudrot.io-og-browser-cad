@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloudrot: find the dead links on your site</title>
+<meta name="description" content="Free check for dead links, an expiring certificate and an expiring domain. No sign-up.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://cloudrot.io/">
+<meta property="og:title" content="What's rotting on your site?">
+<meta property="og:description" content="Free check for dead links, an expiring certificate and an expiring domain.">
+<meta property="og:url" content="https://cloudrot.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="/" aria-label="cloudrot home">cloud<i>r</i><i>o</i><i>t</i></a>
+  <a href="#watch">Watch my site</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>What’s rotting on your site?</h1>
+    <p>Links die, certificates lapse and domains run out. Enter a page and see what needs fixing. It’s free, with nothing to sign up for.</p>
+    <form id="scan" novalidate>
+      <label class="sr" for="url">Web address</label>
+      <input id="url" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="yoursite.com" required>
+      <button>Check my site</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="report" hidden aria-label="Report">
+    <dl class="facts">
+      <div><dt>Links</dt><dd id="f-links"></dd></div>
+      <div><dt>Certificate</dt><dd id="f-certificate"></dd></div>
+      <div><dt>Domain</dt><dd id="f-domain"></dd></div>
+    </dl>
+    <ul id="bad" class="links"></ul>
+    <details id="more" hidden><summary></summary><ul id="rest" class="links"></ul></details>
+    <p id="limits" class="fine"></p>
+  </section>
+
+  <section id="watch" class="watch">
+    <h2>Hear about it before your visitors do</h2>
+    <p>We’re planning daily checks of your whole site, with an email when a link dies or a certificate or domain is about to expire. The planned price is <strong>$9 a month</strong> per site.</p>
+    <form id="join" novalidate>
+      <label class="sr" for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@yoursite.com" required>
+      <input class="trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button>Join the waitlist</button>
+    </form>
+    <p id="joined" class="status" role="status"></p>
+    <p class="fine">Nothing to pay now. We’ll only email you about this service. <a href="/privacy">Privacy</a></p>
+  </section>
+</main>
+
+<footer class="wrap"><span>cloudrot.io</span><a href="/privacy">Privacy</a></footer>
+</body>
+</html>

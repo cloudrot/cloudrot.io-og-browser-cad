@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: cloudrot</title>
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="wrap top"><a class="logo" href="/" aria-label="cloudrot home">cloud<i>r</i><i>o</i><i>t</i></a></header>
+<main class="wrap prose">
+  <h1>Privacy</h1>
+  <h2>When you check a site</h2>
+  <p>We load the page you enter and test the links on it. We don’t store the address or the result. We only count how many checks are run each day. Your IP address is used briefly to limit how many checks one visitor can start.</p>
+  <h2>When you join the waitlist</h2>
+  <p>We store your email address, the site you last checked on the page, if any, and the date, because you asked us to. We use them only to contact you about the monitoring service, and don’t share them. If the service isn’t launched, we delete the list.</p>
+  <h2>Hosting</h2>
+  <p>The site runs on Cloudflare, which handles requests and keeps short-lived technical logs. The waitlist is stored in the EU. We use no cookies and no tracking.</p>
+  <h2>Remove your email</h2>
+  <form id="leave" novalidate>
+    <label class="sr" for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@yoursite.com" required>
+    <button>Remove me</button>
+  </form>
+  <p id="left" class="status" role="status"></p>
+</main>
+<footer class="wrap"><a href="/">Back to cloudrot.io</a></footer>
+</body>
+</html>

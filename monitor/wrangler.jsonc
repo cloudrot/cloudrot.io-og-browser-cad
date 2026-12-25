@@ -1,0 +1,13 @@
+{
+  "name": "cloudrot-monitor",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-25",
+  "observability": { "enabled": true }, // traces stay off: they would log the scanned addresses
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "cloudrot-monitor", "database_id": "98c4764b-f3e5-41f2-a366-caae60cb902d" }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }],
+  "routes": [
+    { "pattern": "cloudrot.io", "custom_domain": true },
+    { "pattern": "www.cloudrot.io", "custom_domain": true }
+  ]
+}
